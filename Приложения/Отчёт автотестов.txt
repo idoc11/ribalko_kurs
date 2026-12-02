@@ -1,0 +1,37 @@
+test_01_login_ok (tests.test_app.TestAuth.test_01_login_ok) ... ok
+test_02_login_wrong_password (tests.test_app.TestAuth.test_02_login_wrong_password) ... ok
+test_03_login_empty (tests.test_app.TestAuth.test_03_login_empty) ... ok
+test_04_no_access_without_login (tests.test_app.TestAuth.test_04_no_access_without_login) ... ok
+test_05_engineer_cannot_open_users (tests.test_app.TestAuth.test_05_engineer_cannot_open_users) ... ok
+test_16_formulas (tests.test_app.TestCalculation.test_16_formulas) ... ok
+test_17_fishburn (tests.test_app.TestCalculation.test_17_fishburn) ... ok
+test_18_compare_four_variants (tests.test_app.TestCalculation.test_18_compare_four_variants) ... ok
+test_19_compare_nothing_selected (tests.test_app.TestCalculation.test_19_compare_nothing_selected) ... ok
+test_20_zero_weights (tests.test_app.TestCalculation.test_20_zero_weights) ... ok
+test_21_price_priority_changes_result (tests.test_app.TestCalculation.test_21_price_priority_changes_result) ... ok
+test_22_save_and_report (tests.test_app.TestCalculation.test_22_save_and_report) ... ok
+test_23_admin_changes_weights (tests.test_app.TestCalculation.test_23_admin_changes_weights) ... ok
+test_24_engineer_cannot_save_criteria (tests.test_app.TestCalculation.test_24_engineer_cannot_save_criteria) ... ok
+test_25_admin_adds_user (tests.test_app.TestCalculation.test_25_admin_adds_user) ... ok
+test_29_text_too_long (tests.test_app.TestData.test_29_text_too_long) ... ok
+test_30_schema_page (tests.test_app.TestData.test_30_schema_page) ... ok
+test_31_each_table_has_15_rows (tests.test_app.TestData.test_31_each_table_has_15_rows) ... ok
+test_32_inactive_requirement_ignored (tests.test_app.TestData.test_32_inactive_requirement_ignored) ... ok
+test_26_weight_not_number (tests.test_app.TestReview.test_26_weight_not_number) ... ok
+test_27_no_external_redirect (tests.test_app.TestReview.test_27_no_external_redirect) ... ok
+test_28_disks_without_size (tests.test_app.TestReview.test_28_disks_without_size) ... ok
+test_06_list_has_16_configs (tests.test_app.TestServers.test_06_list_has_16_configs) ... ok
+test_07_search (tests.test_app.TestServers.test_07_search) ... ok
+test_08_add_server (tests.test_app.TestServers.test_08_add_server) ... ok
+test_09_add_server_empty_name (tests.test_app.TestServers.test_09_add_server_empty_name) ... ok
+test_10_add_server_letters_in_number (tests.test_app.TestServers.test_10_add_server_letters_in_number) ... ok
+test_11_add_server_bad_raid (tests.test_app.TestServers.test_11_add_server_bad_raid) ... ok
+test_12_duplicate_name (tests.test_app.TestServers.test_12_duplicate_name) ... ok
+test_13_edit_server (tests.test_app.TestServers.test_13_edit_server) ... ok
+test_14_delete_only_admin (tests.test_app.TestServers.test_14_delete_only_admin) ... ok
+test_15_not_found (tests.test_app.TestServers.test_15_not_found) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 39.750s
+
+OK

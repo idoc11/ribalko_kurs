@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Сравнение и выбор конфигурации</h1>
+<form method="post" class="card">
+<div class="cols2">
+<div><h2>Варианты для сравнения</h2>
+<div class="pick">{% for s in servers %}<label class="cb"><input type="checkbox" name="ids" value="{{ s.id }}" {% if s.id in ids %}checked{% endif %}> {{ s.name }} <span class="muted">({{ '%.0f'|format(s.price_trub) }} тыс. ₽)</span></label>{% endfor %}</div></div>
+<div><h2>Веса критериев для этого расчёта</h2>
+<table class="grid compact"><tbody>
+{% for c in crit %}<tr><td>{{ c.code }}</td><td>{{ c.name }} ({{ '↑' if c.direction=='max' else '↓' }})</td>
+<td><input class="w6" name="w_{{ c.id }}" value="{{ c.weight }}"></td></tr>{% endfor %}
+</tbody></table>
+<label class="cb"><input type="radio" name="use_filter" value="1" {% if use_filter %}checked{% endif %}> Исключать варианты, не прошедшие минимальные требования</label>
+<label class="cb"><input type="radio" name="use_filter" value="0" {% if not use_filter %}checked{% endif %}> Сравнивать все выбранные варианты</label>
+<label>Название расчёта (для журнала)<input name="title" placeholder="Например: Сервер БИС ЦБС, вариант 1"></label>
+<div class="actions"><button class="btn primary">Рассчитать</button>
+<button class="btn" name="save" value="1">Рассчитать и сохранить</button></div>
+</div></div>
+</form>
+
+{% if result %}
+{% set crits = crit %}
+{% if result.best %}
+<div class="winner">Оптимальная конфигурация: <b>{{ result.best.server.name }}</b> — {{ result.best.score }} балла из 100</div>
+{% else %}<div class="flash error">Ни один вариант не соответствует минимальным требованиям</div>{% endif %}
+
+<div class="cols2">
+<div class="card"><h2>Итоговый рейтинг</h2>
+<svg class="chart" viewBox="0 0 520 {{ 30 * result.ranking|length + 10 }}" role="img" aria-label="Диаграмма рейтинга">
+{% for r in result.ranking %}{% set y = 30 * loop.index0 + 5 %}
+<text x="0" y="{{ y + 15 }}" class="lbl">{{ r.place }}. {{ r.server.name[:30] }}</text>
+<rect x="230" y="{{ y }}" width="{{ 2.4 * r.score }}" height="20" class="{{ 'bar best' if r.place == 1 else 'bar' }}"/>
+<text x="{{ 236 + 2.4 * r.score }}" y="{{ y + 15 }}" class="val">{{ r.score }}</text>
+{% endfor %}</svg></div>
+<div class="card"><h2>Нормированные веса</h2>
+<table class="grid compact"><tbody>{% for c in crits %}<tr><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ '%.3f'|format(result.weights[c.code]) }}</td></tr>{% endfor %}</tbody></table>
+{% if result.excluded %}<h2>Исключены по минимальным требованиям</h2><ul>
+{% for r in result.excluded %}<li><b>{{ r.server.name }}</b>: {{ r.failed|join('; ') }}</li>{% endfor %}</ul>{% endif %}
+</div></div>
+
+<div class="card"><h2>Сравнительная таблица</h2>
+<table class="grid compare"><thead><tr><th>Показатель</th>{% for r in result.ranking %}<th>{{ r.place }}. {{ r.server.name }}</th>{% endfor %}</tr></thead>
+<tbody>
+<tr><td>Процессор</td>{% for r in result.ranking %}<td>{{ r.server.cpu_model }}, {{ r.server.cores }}/{{ r.server.threads }}</td>{% endfor %}</tr>
+{% for c in crits %}<tr><td>{{ c.code }}. {{ c.name }}, {{ c.unit }}</td>{% for r in result.ranking %}<td>{{ '%g'|format(r.server[c.field]) }} <span class="muted">→ {{ '%.3f'|format(r.norm[c.code]) }}</span></td>{% endfor %}</tr>{% endfor %}
+<tr><td>Стоимость владения за 5 лет, тыс. руб.</td>{% for r in result.ranking %}<td>{{ '%.1f'|format(r.server.tco5_trub) }}</td>{% endfor %}</tr>
+<tr class="total"><td>Интегральная оценка F</td>{% for r in result.ranking %}<td>{{ r.score }}</td>{% endfor %}</tr>
+</tbody></table>
+<p class="muted">Значение → нормированная оценка. Для «максимума»: n = min(x; порог) / лучшее; для «минимума»: n = лучшее / x. F = 100 · Σ w<sub>i</sub>·n<sub>i</sub>.</p></div>
+{% endif %}
+{% endblock %}

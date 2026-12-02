@@ -1,0 +1,19 @@
+digraph G { rankdir=TB; nodesep=0.9; ranksep=0.55;
+node [fontname="DejaVu Sans" fontsize=11 shape=plaintext]; edge [fontname="DejaVu Sans" fontsize=10];
+st [shape=circle style=filled fillcolor=black label="" width=0.22];
+n1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" STYLE="ROUNDED"><TR><TD><B>Настраиваемый</B></TD></TR><HR/><TR><TD>do / выбор вариантов и весов</TD></TR></TABLE>>];
+n2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" STYLE="ROUNDED"><TR><TD><B>Проверяемый</B></TD></TR><HR/><TR><TD>do / проверка введённых данных</TD></TR></TABLE>>];
+n3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" STYLE="ROUNDED"><TR><TD><B>Отклонённый</B></TD></TR><HR/><TR><TD>do / показ сообщения об ошибке</TD></TR></TABLE>>];
+n4 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" STYLE="ROUNDED"><TR><TD><B>Рассчитанный</B></TD></TR><HR/><TR><TD>do / показ рейтинга и диаграммы</TD></TR></TABLE>>];
+n5 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" STYLE="ROUNDED"><TR><TD><B>Сохранённый</B></TD></TR><HR/><TR><TD>do / хранение в журнале</TD></TR></TABLE>>];
+fin [shape=doublecircle style=filled fillcolor=black label="" width=0.15];
+st->n1 [label="открыть страницу"];
+n1->n2 [label="нажать «Рассчитать»"];
+n2->n3 [label="[нет вариантов\nили Σw = 0]"];
+n3->n1 [label="исправить данные"];
+n2->n4 [label="[данные корректны]"];
+n4->n1 [label="изменить веса"];
+n4->n5 [label="нажать «Рассчитать\nи сохранить»"];
+n5->n5 [label="выгрузить CSV"];
+n4->fin [label="уйти со страницы"]; n5->fin [label="закрыть отчёт"];
+}

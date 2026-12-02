@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1120" viewBox="0 0 960 1120" font-family="DejaVu Sans" font-size="15"><rect width="100%" height="100%" fill="white"/>
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs>
+<rect x="10" y="10" width="940" height="1100" fill="none" stroke="black" stroke-width="1.5"/>
+<line x1="400" y1="10" x2="400" y2="1110" stroke="black" stroke-width="1.5"/>
+<line x1="10" y1="52" x2="950" y2="52" stroke="black" stroke-width="1.5"/>
+<text x="205" y="38" text-anchor="middle" font-weight="bold" font-size="17">Инженер</text>
+<text x="680" y="38" text-anchor="middle" font-weight="bold" font-size="17">Система</text>
+<circle cx="205" cy="85" r="11" fill="black"/>
+<rect x="70.0" y="123" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="205" y="146.0" text-anchor="middle">Открыть страницу</text>
+<text x="205" y="164.0" text-anchor="middle">«Сравнение и выбор»</text>
+<rect x="70.0" y="208" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="205" y="231.0" text-anchor="middle">Отметить варианты</text>
+<text x="205" y="249.0" text-anchor="middle">для сравнения</text>
+<rect x="70.0" y="293" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="205" y="325.0" text-anchor="middle">Изменить веса критериев</text>
+<rect x="70.0" y="378" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="205" y="410.0" text-anchor="middle">Нажать «Рассчитать»</text>
+<rect x="545.0" y="378" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="680" y="410.0" text-anchor="middle">Проверить данные</text>
+<polygon points="680,462 698,480 680,498 662,480" fill="white" stroke="black" stroke-width="1.4"/>
+<rect x="450.0" y="543" width="220" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="560" y="566.0" text-anchor="middle">Вывести сообщение</text>
+<text x="560" y="584.0" text-anchor="middle">об ошибке</text>
+<rect x="70.0" y="543" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="205" y="575.0" text-anchor="middle">Исправить ввод</text>
+<rect x="680.0" y="543" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="800" y="566.0" text-anchor="middle">Отсеять варианты</text>
+<text x="800" y="584.0" text-anchor="middle">по требованиям</text>
+<rect x="680.0" y="628" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="800" y="660.0" text-anchor="middle">Нормировать показатели</text>
+<rect x="680.0" y="713" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="800" y="736.0" text-anchor="middle">Вычислить оценки F</text>
+<text x="800" y="754.0" text-anchor="middle">и упорядочить</text>
+<rect x="680.0" y="798" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="800" y="821.0" text-anchor="middle">Показать рейтинг</text>
+<text x="800" y="839.0" text-anchor="middle">и диаграмму</text>
+<rect x="70.0" y="798" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="205" y="830.0" text-anchor="middle">Просмотреть рейтинг</text>
+<polygon points="205,887 223,905 205,923 187,905" fill="white" stroke="black" stroke-width="1.4"/>
+<rect x="560.0" y="948" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
+<text x="680" y="971.0" text-anchor="middle">Записать расчёт</text>
+<text x="680" y="989.0" text-anchor="middle">в журнал</text>
+<polygon points="205,1017 223,1035 205,1053 187,1035" fill="white" stroke="black" stroke-width="1.4"/>
+<circle cx="205" cy="1090" r="13" fill="white" stroke="black" stroke-width="1.6"/><circle cx="205" cy="1090" r="8" fill="black"/>
+<polyline points="205,96 205,123" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="205,177 205,208" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="205,262 205,293" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="205,347 205,378" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="340,405 545,405" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="680,432 680,462" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="662,480 560,480 560,543" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="430" y="470" text-anchor="start" font-size="14">[нет вариантов или Σw = 0]</text>
+<polyline points="698,480 800,480 800,543" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="705" y="470" text-anchor="start" font-size="14">[данные корректны]</text>
+<polyline points="450,570 340,570" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="70,570 50,570 50,405 70,405" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="800,597 800,628" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="800,682 800,713" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="800,767 800,798" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="680,825 340,825" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="205,852 205,887" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="223,905 680,905 680,948" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="240" y="896" text-anchor="start" font-size="14">[сохранить]</text>
+<polyline points="205,923 205,1017" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="212" y="975" text-anchor="start" font-size="14">[не сохранять]</text>
+<polyline points="560,975 450,975 450,1035 223,1035" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<polyline points="205,1053 205,1077" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+</svg>

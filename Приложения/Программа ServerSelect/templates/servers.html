@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="head-row">
+  <h1>Серверные конфигурации <small>{{ items|length }}</small></h1>
+  <a class="btn primary" href="{{ url_for('server_form') }}">+ Добавить конфигурацию</a>
+</div>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Поиск: модель, процессор, производитель">
+  <select name="ff"><option value="">Все форм-факторы</option>
+    {% for f in forms %}<option {% if f == ff %}selected{% endif %}>{{ f }}</option>{% endfor %}
+  </select>
+  <button class="btn">Найти</button>
+  {% if q or ff %}<a class="btn" href="{{ url_for('servers') }}">Сбросить</a>{% endif %}
+</form>
+<table class="grid">
+  <thead><tr><th>В сравн.</th><th>Конфигурация</th><th>Процессор</th><th>Ядер/потоков</th>
+  <th>ОЗУ, ГБ</th><th>Хранение</th><th>Ёмкость, ТБ</th><th>Сеть</th><th>Вт</th><th>Цена, тыс. ₽</th><th></th></tr></thead>
+  <tbody>
+  {% for s in items %}
+  <tr>
+    <td><form method="post" action="{{ url_for('server_toggle', sid=s.id) }}">
+      <button class="chk {% if s.in_compare %}on{% endif %}" title="Включить в сравнение">{% if s.in_compare %}✓{% endif %}</button></form></td>
+    <td><a href="{{ url_for('server_view', sid=s.id) }}"><b>{{ s.name }}</b></a><br><span class="muted">{{ s.vendor }} · {{ s.form_factor }}</span></td>
+    <td>{{ s.cpu_model }}<br><span class="muted">{{ s.freq_ghz }} ГГц</span></td>
+    <td>{{ s.cores }}/{{ s.threads }}</td>
+    <td>{{ s.ram_gb }}</td>
+    <td>{% if s.ssd_count %}{{ s.ssd_count }}×{{ s.ssd_tb }} ТБ SSD {{ raid_levels[s.ssd_raid] }}<br>{% endif %}
+        {% if s.hdd_count %}{{ s.hdd_count }}×{{ s.hdd_tb }} ТБ HDD {{ raid_levels[s.hdd_raid] }}{% endif %}</td>
+    <td>{{ s.usable_tb }}</td>
+    <td>{{ s.net_ports }}×{{ s.net_speed_gbps }} Гбит/с</td>
+    <td>{{ s.power_w }}</td>
+    <td>{{ '%.0f'|format(s.price_trub) }}</td>
+    <td><a class="btn small" href="{{ url_for('server_form', sid=s.id) }}">Изменить</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="11" class="muted center">Ничего не найдено</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Выбор сервера для БИС{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand">ИС «Выбор сервера для БИС»<span>районная библиотека</span></div>
+  {% if user %}
+  <nav>
+    <a href="{{ url_for('servers') }}">Конфигурации</a>
+    <a href="{{ url_for('compare') }}">Сравнение и выбор</a>
+    <a href="{{ url_for('criteria') }}">Критерии</a>
+    <a href="{{ url_for('history') }}">Журнал расчётов</a>
+    <a href="{{ url_for('schema') }}">Структура БД</a>
+    {% if user.role == 'admin' %}<a href="{{ url_for('users') }}">Пользователи</a>{% endif %}
+  </nav>
+  <div class="who">{{ user.full_name }} · <a href="{{ url_for('logout') }}">Выход</a></div>
+  {% endif %}
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

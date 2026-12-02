@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Критерии оценки и их веса</h1>
+<p class="muted">Веса нормируются автоматически: в расчёте используется w<sub>i</sub> / Σw. Порог насыщения — значение, выше которого рост показателя не даёт преимущества.</p>
+<form method="post" class="card">
+<table class="grid">
+<thead><tr><th>Код</th><th>Критерий</th><th>Показатель</th><th>Направление</th><th>Ранг</th><th>Вес</th><th>Доля, %</th><th>Порог</th><th>Активен</th></tr></thead>
+<tbody>
+{% for c in rows %}
+<tr {% if not c.active %}class="off"{% endif %}>
+<td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ fields.get(c.field, c.field) }}</td>
+<td><select name="dir_{{ c.id }}" {% if user.role != 'admin' %}disabled{% endif %}><option value="max" {% if c.direction=='max' %}selected{% endif %}>максимум ↑</option><option value="min" {% if c.direction=='min' %}selected{% endif %}>минимум ↓</option></select></td>
+<td><input class="w4" name="rank_{{ c.id }}" value="{{ c.rank }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><input class="w6" name="weight_{{ c.id }}" value="{{ c.weight }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td>{{ '%.1f'|format(100 * c.weight / total) if c.active else '—' }}</td>
+<td><input class="w6" name="target_{{ c.id }}" value="{{ c.target if c.target is not none else '' }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><input type="checkbox" name="active_{{ c.id }}" {% if c.active %}checked{% endif %} {% if user.role != 'admin' %}disabled{% endif %}></td>
+</tr>{% endfor %}
+</tbody></table>
+{% if user.role == 'admin' %}
+<h2>Добавить критерий</h2>
+<div class="cols4"><label>Название<input name="new_name"></label>
+<label>Показатель<select name="new_field">{% for k, v in fields.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+<label>Единица<input name="new_unit"></label>
+<label>Направление<select name="new_dir"><option value="max">максимум</option><option value="min">минимум</option></select></label></div>
+<div class="actions"><button class="btn primary" name="action" value="save">Сохранить</button>
+<button class="btn" name="action" value="fishburn">Рассчитать веса по рангам (Фишберн)</button></div>
+{% else %}<p class="muted">Изменять критерии может администратор. Веса для отдельного расчёта можно изменить на странице «Сравнение и выбор».</p>{% endif %}
+</form>
+<h1>Минимальные требования к серверу БИС</h1>
+<form method="post" action="{{ url_for('requirements_save') }}" class="card">
+<table class="grid"><thead><tr><th>Требование</th><th>Показатель</th><th>Условие</th><th>Значение</th><th>Действует</th></tr></thead><tbody>
+{% for r in reqs %}<tr {% if not r.active %}class="off"{% endif %}><td>{{ r.name }}</td><td>{{ fields.get(r.field, r.field) }}</td><td>{{ r.op }}</td>
+<td><input class="w6" name="req_{{ r.id }}" value="{{ '%g'|format(r.value) }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><input type="checkbox" name="ractive_{{ r.id }}" {% if r.active %}checked{% endif %} {% if user.role != 'admin' %}disabled{% endif %}></td></tr>{% endfor %}
+</tbody></table>
+{% if user.role == 'admin' %}<div class="actions"><button class="btn primary">Сохранить требования</button></div>{% endif %}
+</form>
+{% endblock %}

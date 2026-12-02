@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Структура базы данных</h1>
+<p class="muted">Сведения получены из SQLite (PRAGMA table_info и foreign_key_list). ПК — первичный ключ, ВК — внешний ключ.</p>
+<div class="schema">
+{% for t in tables %}
+<div class="card tbl"><h2>{{ t.name }} <small class="muted">— {{ t.count }} записей</small></h2>
+<table class="grid compact"><thead><tr><th>Поле</th><th>Тип</th><th>Ключ</th><th>Ограничение</th></tr></thead><tbody>
+{% for c in t.cols %}<tr><td>{% if c.pk %}<u>{{ c.name }}</u>{% else %}{{ c.name }}{% endif %}</td><td>{{ c.type }}</td>
+<td>{% if c.pk %}ПК{% elif c.name in t.fk %}ВК → {{ t.fk[c.name] }}{% endif %}</td>
+<td>{{ 'NOT NULL' if c.notnull else '' }}{% if c.dflt_value is not none %} DEFAULT {{ c.dflt_value }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endfor %}
+</div>
+{% endblock %}

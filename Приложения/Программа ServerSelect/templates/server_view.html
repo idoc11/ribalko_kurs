@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="head-row"><h1>{{ s.name }}</h1>
+<div><a class="btn" href="{{ url_for('server_form', sid=s.id) }}">Изменить</a>
+{% if user.role == 'admin' %}<form class="inline" method="post" action="{{ url_for('server_delete', sid=s.id) }}" onsubmit="return confirm('Удалить конфигурацию?')"><button class="btn danger">Удалить</button></form>{% endif %}</div></div>
+<div class="cols2">
+<div class="card"><h2>Характеристики</h2>
+<table class="kv">
+<tr><td>Производитель / форм-фактор</td><td>{{ s.vendor }} / {{ s.form_factor }}</td></tr>
+<tr><td>Процессор</td><td>{{ s.cpu_model }}, {{ s.cores }} ядер / {{ s.threads }} потоков, {{ s.freq_ghz }} ГГц</td></tr>
+<tr><td>Оперативная память</td><td>{{ s.ram_gb }} ГБ (максимум {{ s.ram_max_gb }} ГБ), ECC: {{ 'да' if s.ecc else 'нет' }}</td></tr>
+<tr><td>SSD</td><td>{% if s.ssd_count %}{{ s.ssd_count }} × {{ s.ssd_tb }} ТБ, {{ raid_levels[s.ssd_raid] }}{% else %}нет{% endif %}</td></tr>
+<tr><td>HDD</td><td>{% if s.hdd_count %}{{ s.hdd_count }} × {{ s.hdd_tb }} ТБ, {{ raid_levels[s.hdd_raid] }}{% else %}нет{% endif %}</td></tr>
+<tr><td>Отсеков для дисков</td><td>{{ s.bays }}</td></tr>
+<tr><td>Сеть</td><td>{{ s.net_ports }} × {{ s.net_speed_gbps }} Гбит/с</td></tr>
+<tr><td>Блоки питания</td><td>{{ 'резервированные' if s.psu_redundant else 'один, без резерва' }}</td></tr>
+<tr><td>Горячая замена дисков / BMC</td><td>{{ 'да' if s.hot_swap else 'нет' }} / {{ 'да' if s.bmc else 'нет' }}</td></tr>
+<tr><td>Гарантия</td><td>{{ s.warranty_years }} г.</td></tr>
+<tr><td>Энергопотребление</td><td>{{ s.power_w }} Вт</td></tr>
+<tr><td>Стоимость</td><td>{{ '%.0f'|format(s.price_trub) }} тыс. руб.</td></tr>
+</table>
+<p><b>Преимущества:</b> {{ s.pros or '—' }}</p><p><b>Недостатки:</b> {{ s.cons or '—' }}</p></div>
+<div class="card"><h2>Расчётные показатели</h2>
+<table class="kv">
+<tr><td>Индекс производительности CPU</td><td>{{ s.perf_index }} у.е.</td></tr>
+<tr><td>Полезная ёмкость (SSD + HDD)</td><td>{{ s.ssd_usable_tb }} + {{ s.hdd_usable_tb }} = <b>{{ s.usable_tb }} ТБ</b></td></tr>
+<tr><td>Избыточность массивов</td><td>{{ 'есть' if s.redundant else 'нет' }}</td></tr>
+<tr><td>Надёжность</td><td>{{ s.reliability }} из 10 баллов</td></tr>
+<tr><td>Масштабируемость</td><td>{{ s.scalability }} из 10 баллов</td></tr>
+<tr><td>Электроэнергия за 5 лет</td><td>{{ s.energy5_trub }} тыс. руб.</td></tr>
+<tr><td>Стоимость владения за 5 лет</td><td>{{ s.tco5_trub }} тыс. руб.</td></tr>
+</table>
+<h2>Минимальные требования БИС</h2>
+{% if failed %}<div class="flash error">Не соответствует:<ul>{% for f in failed %}<li>{{ f }}</li>{% endfor %}</ul></div>
+{% else %}<div class="flash ok">Соответствует всем минимальным требованиям</div>{% endif %}
+</div></div>
+{% endblock %}
