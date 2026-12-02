@@ -18,8 +18,8 @@
   <tbody>
   {% for s in items %}
   <tr>
-    <td><form method="post" action="{{ url_for('server_toggle', sid=s.id) }}">
-      <button class="chk {% if s.in_compare %}on{% endif %}" title="Включить в сравнение">{% if s.in_compare %}✓{% endif %}</button></form></td>
+    <td><form method="post" action="{{ url_for('server_toggle', sid=s.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="chk {% if s.in_compare %}on{% endif %}" title="Включить в сравнение" aria-label="В сравнении: {{ s.name }}" aria-pressed="{{ 'true' if s.in_compare else 'false' }}">{% if s.in_compare %}✓{% endif %}</button></form></td>
     <td><a href="{{ url_for('server_view', sid=s.id) }}"><b>{{ s.name }}</b></a><br><span class="muted">{{ s.vendor }} · {{ s.form_factor }}</span></td>
     <td>{{ s.cpu_model }}<br><span class="muted">{{ s.freq_ghz }} ГГц</span></td>
     <td>{{ s.cores }}/{{ s.threads }}</td>

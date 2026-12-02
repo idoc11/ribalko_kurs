@@ -2,7 +2,7 @@
 {% block body %}
 <h1>Критерии оценки и их веса</h1>
 <p class="muted">Веса нормируются автоматически: в расчёте используется w<sub>i</sub> / Σw. Порог насыщения — значение, выше которого рост показателя не даёт преимущества.</p>
-<form method="post" class="card">
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <table class="grid">
 <thead><tr><th>Код</th><th>Критерий</th><th>Показатель</th><th>Направление</th><th>Ранг</th><th>Вес</th><th>Доля, %</th><th>Порог</th><th>Активен</th></tr></thead>
 <tbody>
@@ -28,7 +28,7 @@
 {% else %}<p class="muted">Изменять критерии может администратор. Веса для отдельного расчёта можно изменить на странице «Сравнение и выбор».</p>{% endif %}
 </form>
 <h1>Минимальные требования к серверу БИС</h1>
-<form method="post" action="{{ url_for('requirements_save') }}" class="card">
+<form method="post" action="{{ url_for('requirements_save') }}" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <table class="grid"><thead><tr><th>Требование</th><th>Показатель</th><th>Условие</th><th>Значение</th><th>Действует</th></tr></thead><tbody>
 {% for r in reqs %}<tr {% if not r.active %}class="off"{% endif %}><td>{{ r.name }}</td><td>{{ fields.get(r.field, r.field) }}</td><td>{{ r.op }}</td>
 <td><input class="w6" name="req_{{ r.id }}" value="{{ '%g'|format(r.value) }}" {% if user.role != 'admin' %}readonly{% endif %}></td>

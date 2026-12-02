@@ -1,8 +1,9 @@
 """Функциональные тесты ИС «Выбор сервера для БИС»
 (unittest + тестовый клиент Flask).
 
-Запуск из папки app:  python -m unittest -v tests.test_app
+Запуск из папки программы:  python -m unittest -v tests.test_app
 Каждый тест работает с отдельной временной копией базы данных.
+Защита форм токеном CSRF в тестах отключена, кроме теста 33.
 """
 
 import os
@@ -53,7 +54,9 @@ class BaseCase(unittest.TestCase):
         os.close(fd)
         os.remove(self.path)
         db.init_db(self.path).close()
-        webapp.app.config.update(TESTING=True, DB_PATH=self.path)
+        webapp.app.config.update(
+            TESTING=True, DB_PATH=self.path, CSRF_ENABLED=False
+        )
         self.client = webapp.app.test_client()
 
     def tearDown(self):
@@ -415,6 +418,107 @@ class TestData(BaseCase):
         )
         self.assertNotIn("ОЗУ, ГБ: 16", self.text(r))
         self.assertIn("Потоков CPU: 4", self.text(r))
+
+
+class TestSecurity(BaseCase):
+    def test_33_csrf_token_required(self):
+        webapp.app.config["CSRF_ENABLED"] = True
+        self.client.get("/login")
+        with self.client.session_transaction() as sess:
+            token = sess["csrf"]
+        data = {"login": "engineer", "password": "Engineer2026!"}
+        r = self.client.post("/login", data=data)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("Форма устарела", self.text(r))
+        r = self.client.post(
+            "/login", data=dict(data, csrf_token=token)
+        )
+        self.assertEqual(r.status_code, 302)
+
+    def test_34_inf_and_nan_rejected(self):
+        self.login("admin", "Admin2026!")
+        conn = db.connect(self.path)
+        rows = conn.execute("SELECT * FROM criteria").fetchall()
+        conn.close()
+        data = {"action": "save"}
+        for c in rows:
+            data[f"weight_{c['id']}"] = "inf"
+            data[f"rank_{c['id']}"] = str(c["rank"])
+        r = self.client.post(
+            "/criteria", data=data, follow_redirects=True
+        )
+        self.assertIn("вес ≥ 0", self.text(r))
+        conn = db.connect(self.path)
+        weights = [
+            x[0] for x in conn.execute("SELECT weight FROM criteria")
+        ]
+        conn.close()
+        self.assertTrue(all(w < 1 for w in weights))
+        r = self.client.post(
+            "/requirements",
+            data={"req_1": "nan"},
+            follow_redirects=True,
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("нужно число", self.text(r))
+
+    def test_35_new_criterion_bad_direction(self):
+        self.login("admin", "Admin2026!")
+        conn = db.connect(self.path)
+        rows = conn.execute("SELECT * FROM criteria").fetchall()
+        conn.close()
+        data = {
+            "action": "save",
+            "new_name": "Тест",
+            "new_field": "cores",
+            "new_dir": "up",
+        }
+        for c in rows:
+            data[f"weight_{c['id']}"] = str(c["weight"])
+            data[f"rank_{c['id']}"] = str(c["rank"])
+        r = self.client.post(
+            "/criteria", data=data, follow_redirects=True
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("Выберите направление", self.text(r))
+        conn = db.connect(self.path)
+        n = conn.execute("SELECT COUNT(*) FROM criteria").fetchone()
+        conn.close()
+        self.assertEqual(n[0], 15)
+
+    def test_36_toggle_checks_server_and_referrer(self):
+        self.login()
+        r = self.client.post(
+            "/server/1/toggle",
+            headers={"Referer": "https://example.com/"},
+        )
+        self.assertEqual(r.headers["Location"], "/")
+        r = self.client.post(
+            "/server/1/toggle",
+            headers={"Referer": "http://localhost/?q=Dell"},
+        )
+        self.assertEqual(r.headers["Location"], "/?q=Dell")
+        r = self.client.post("/server/999/toggle")
+        self.assertEqual(r.status_code, 404)
+
+    def test_37_text_length_as_in_schema(self):
+        self.login("admin", "Admin2026!")
+        r = self.client.post(
+            "/users",
+            data={
+                "login": "a" * 31,
+                "full_name": "Тест",
+                "password": "12345678",
+                "role": "engineer",
+            },
+            follow_redirects=True,
+        )
+        self.assertIn("логин — до 30", self.text(r))
+        self.assertNotIn("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", self.text(r))
+        data = dict(NEW_SERVER, form_factor="F" * 21)
+        r = self.client.post("/server/new", data=data)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("длиннее 20 символов", self.text(r))
 
 
 if __name__ == "__main__":

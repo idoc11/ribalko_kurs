@@ -20,6 +20,11 @@ test_32_inactive_requirement_ignored (tests.test_app.TestData.test_32_inactive_r
 test_26_weight_not_number (tests.test_app.TestReview.test_26_weight_not_number) ... ok
 test_27_no_external_redirect (tests.test_app.TestReview.test_27_no_external_redirect) ... ok
 test_28_disks_without_size (tests.test_app.TestReview.test_28_disks_without_size) ... ok
+test_33_csrf_token_required (tests.test_app.TestSecurity.test_33_csrf_token_required) ... ok
+test_34_inf_and_nan_rejected (tests.test_app.TestSecurity.test_34_inf_and_nan_rejected) ... ok
+test_35_new_criterion_bad_direction (tests.test_app.TestSecurity.test_35_new_criterion_bad_direction) ... ok
+test_36_toggle_checks_server_and_referrer (tests.test_app.TestSecurity.test_36_toggle_checks_server_and_referrer) ... ok
+test_37_text_length_as_in_schema (tests.test_app.TestSecurity.test_37_text_length_as_in_schema) ... ok
 test_06_list_has_16_configs (tests.test_app.TestServers.test_06_list_has_16_configs) ... ok
 test_07_search (tests.test_app.TestServers.test_07_search) ... ok
 test_08_add_server (tests.test_app.TestServers.test_08_add_server) ... ok
@@ -32,6 +37,6 @@ test_14_delete_only_admin (tests.test_app.TestServers.test_14_delete_only_admin)
 test_15_not_found (tests.test_app.TestServers.test_15_not_found) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 39.750s
+Ran 37 tests in 44.506s
 
 OK

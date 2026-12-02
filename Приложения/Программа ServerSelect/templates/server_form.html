@@ -1,14 +1,15 @@
 {% extends 'base.html' %}
 {% macro num(name, label, step='1') %}<label>{{ label }}<input name="{{ name }}" value="{{ s.get(name, '') }}" inputmode="decimal"></label>{% endmacro %}
+{% macro text(name, label) %}<label>{{ label }}<input name="{{ name }}" value="{{ s.get(name, '') }}"></label>{% endmacro %}
 {% macro raid(name) %}<label>RAID<select name="{{ name }}">{% for k, v in raid_levels.items() %}<option value="{{ k }}" {% if s.get(name) == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>{% endmacro %}
 {% macro flag(name, label) %}<label class="cb"><input type="checkbox" name="{{ name }}" {% if s.get(name) %}checked{% endif %}> {{ label }}</label>{% endmacro %}
 {% block body %}
 <h1>{% if sid %}Редактирование конфигурации{% else %}Новая конфигурация{% endif %}</h1>
-<form method="post" class="card form">
+<form method="post" class="card form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <fieldset><legend>Общие сведения</legend>
-    <div class="cols4">{{ num('name','Название') }}{{ num('vendor','Производитель') }}{{ num('form_factor','Форм-фактор (Tower, Rack 1U…)') }}{{ num('price_trub','Стоимость, тыс. руб.') }}</div></fieldset>
+    <div class="cols4">{{ text('name','Название') }}{{ text('vendor','Производитель') }}{{ text('form_factor','Форм-фактор (Tower, Rack 1U…)') }}{{ num('price_trub','Стоимость, тыс. руб.') }}</div></fieldset>
   <fieldset><legend>Процессор и память</legend>
-    <div class="cols4">{{ num('cpu_model','Модель процессора') }}{{ num('cores','Ядер') }}{{ num('threads','Потоков') }}{{ num('freq_ghz','Базовая частота, ГГц') }}
+    <div class="cols4">{{ text('cpu_model','Модель процессора') }}{{ num('cores','Ядер') }}{{ num('threads','Потоков') }}{{ num('freq_ghz','Базовая частота, ГГц') }}
     {{ num('ram_gb','ОЗУ, ГБ') }}{{ num('ram_max_gb','Макс. ОЗУ, ГБ') }}</div></fieldset>
   <fieldset><legend>Накопители</legend>
     <div class="cols4">{{ num('ssd_count','Количество SSD') }}{{ num('ssd_tb','Объём SSD, ТБ') }}{{ raid('ssd_raid') }}{{ num('bays','Отсеков для дисков') }}

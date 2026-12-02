@@ -5,10 +5,15 @@
 """
 
 import csv
+import hmac
 import io
 import json
+import math
+import os
+import secrets
 import sqlite3
 from functools import wraps
+from urllib.parse import urlsplit
 
 from flask import (
     Flask,
@@ -31,11 +36,54 @@ import calc
 import db
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "kp-server-select-2026"
+# ключ подписи сессии: из переменной среды или случайный
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY"
+) or secrets.token_hex(32)
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["CSRF_ENABLED"] = True
 app.config["DB_PATH"] = db.DB_PATH
 
 
 # ---------- служебные функции ----------
+
+
+def csrf_token():
+    """Токен защиты форм от подделки запроса (CSRF)."""
+    if "csrf" not in session:
+        session["csrf"] = secrets.token_hex(16)
+    return session["csrf"]
+
+
+@app.before_request
+def check_csrf():
+    if request.method != "POST" or not app.config["CSRF_ENABLED"]:
+        return
+    sent = request.form.get("csrf_token", "")
+    if not hmac.compare_digest(
+        sent.encode(), session.get("csrf", "").encode()
+    ):
+        abort(400)
+
+
+def parse_float(raw):
+    """Число из формы; запятая допускается, inf и nan — нет."""
+    value = float(str(raw).strip().replace(",", "."))
+    if not math.isfinite(value):
+        raise ValueError
+    return value
+
+
+def local_url(target, default):
+    """Адрес перехода только внутри системы."""
+    parts = urlsplit(target or "")
+    if parts.netloc and parts.netloc != request.host:
+        return default
+    if not parts.path.startswith("/") or "\\" in target:
+        return default
+    if parts.path.startswith("//"):
+        return default
+    return parts.path + ("?" + parts.query if parts.query else "")
 
 
 def get_db():
@@ -68,6 +116,7 @@ def inject_user():
         "user": current_user(),
         "fields": calc.FIELDS,
         "raid_levels": calc.RAID_LEVELS,
+        "csrf_token": csrf_token,
     }
 
 
@@ -149,11 +198,12 @@ def login():
         session.clear()
         session["user_id"] = row["id"]
         flash(f"Добро пожаловать, {row['full_name']}", "ok")
-        target = request.args.get("next", "")
         # переход только на страницы этого же сайта
-        if not target.startswith("/") or target.startswith("//"):
-            target = url_for("servers")
-        return redirect(target)
+        return redirect(
+            local_url(
+                request.args.get("next", ""), url_for("servers")
+            )
+        )
     return render_template("login.html", login="")
 
 
@@ -193,18 +243,21 @@ def servers():
 def parse_server_form(form):
     """Проверка данных формы. Возвращает (данные, ошибки)."""
     errors, data = [], {}
+    # наибольшая длина — как в схеме БД (schema.sql)
     text_fields = {
-        "name": "Название",
-        "vendor": "Производитель",
-        "form_factor": "Форм-фактор",
-        "cpu_model": "Процессор",
+        "name": ("Название", 100),
+        "vendor": ("Производитель", 60),
+        "form_factor": ("Форм-фактор", 20),
+        "cpu_model": ("Процессор", 60),
     }
-    for key, title in text_fields.items():
+    for key, (title, size) in text_fields.items():
         value = form.get(key, "").strip()
         if not value:
             errors.append(f"Поле «{title}» не заполнено")
-        elif len(value) > 100:
-            errors.append(f"Поле «{title}» длиннее 100 символов")
+        elif len(value) > size:
+            errors.append(
+                f"Поле «{title}» длиннее {size} символов"
+            )
         data[key] = value
     int_fields = {
         "cores": ("Ядер", 1, 256),
@@ -381,13 +434,17 @@ def server_view(sid):
 @login_required
 def server_toggle(sid):
     conn = get_db()
-    conn.execute(
+    cur = conn.execute(
         "UPDATE servers SET in_compare = 1 - in_compare"
         " WHERE id = ?",
         (sid,),
     )
+    if cur.rowcount == 0:
+        abort(404)
     conn.commit()
-    return redirect(request.referrer or url_for("servers"))
+    return redirect(
+        local_url(request.referrer, url_for("servers"))
+    )
 
 
 @app.route("/server/<int:sid>/delete", methods=["POST"])
@@ -433,18 +490,14 @@ def criteria():
         for c in rows:
             cid = c["id"]
             try:
-                weight = float(
-                    request.form.get(f"weight_{cid}", "").replace(
-                        ",", "."
-                    )
+                weight = parse_float(
+                    request.form.get(f"weight_{cid}", "")
                 )
                 rank = int(request.form.get(f"rank_{cid}", ""))
-                t_raw = (
-                    request.form.get(f"target_{cid}", "")
-                    .strip()
-                    .replace(",", ".")
-                )
-                target = float(t_raw) if t_raw else None
+                t_raw = request.form.get(
+                    f"target_{cid}", ""
+                ).strip()
+                target = parse_float(t_raw) if t_raw else None
                 if (
                     weight < 0
                     or rank < 1
@@ -472,9 +525,14 @@ def criteria():
         new_name = request.form.get("new_name", "").strip()
         if new_name:
             field = request.form.get("new_field")
+            new_dir = request.form.get("new_dir", "max")
             if field not in calc.FIELDS:
                 errors.append(
                     "Выберите показатель для нового критерия"
+                )
+            elif new_dir not in ("max", "min"):
+                errors.append(
+                    "Выберите направление для нового критерия"
                 )
             else:
                 code = "K" + str(
@@ -490,7 +548,7 @@ def criteria():
                         new_name[:60],
                         field,
                         request.form.get("new_unit", "")[:20],
-                        request.form.get("new_dir", "max"),
+                        new_dir,
                         len(rows) + 1,
                         0.05,
                     ),
@@ -518,9 +576,7 @@ def criteria():
 def requirements_save():
     conn = get_db()
     for r in load_requirements():
-        raw = request.form.get(f"req_{r['id']}", "").replace(
-            ",", "."
-        )
+        raw = request.form.get(f"req_{r['id']}", "")
         active = (
             1 if request.form.get(f"ractive_{r['id']}") else 0
         )
@@ -528,7 +584,7 @@ def requirements_save():
             conn.execute(
                 "UPDATE requirements SET value = ?, active = ?"
                 " WHERE id = ?",
-                (float(raw), active, r["id"]),
+                (parse_float(raw), active, r["id"]),
             )
         except ValueError:
             flash(
@@ -595,7 +651,7 @@ def run_comparison(form):
         if raw in (None, ""):
             continue
         try:
-            c["weight"] = float(raw.replace(",", "."))
+            c["weight"] = parse_float(raw)
         except ValueError:
             raise ValueError(
                 f"Вес критерия {c['code']}: нужно число"
@@ -811,12 +867,14 @@ def users():
         if (
             not login_
             or not name
+            or len(login_) > 30
+            or len(name) > 100
             or len(pwd) < 8
             or role not in ("admin", "engineer")
         ):
             flash(
-                "Заполните все поля; пароль — "
-                "не короче 8 символов",
+                "Заполните все поля; пароль — не короче"
+                " 8 символов, логин — до 30, ФИО — до 100",
                 "error",
             )
         else:
@@ -841,6 +899,19 @@ def users():
         "SELECT id, login, full_name, role FROM users ORDER BY id"
     ).fetchall()
     return render_template("users.html", rows=rows)
+
+
+@app.errorhandler(400)
+def bad_request(_e):
+    return (
+        render_template(
+            "error.html",
+            code=400,
+            text="Форма устарела или отправлена с другого"
+            " сайта. Обновите страницу и повторите действие",
+        ),
+        400,
+    )
 
 
 @app.errorhandler(403)

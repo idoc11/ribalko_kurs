@@ -3,7 +3,7 @@
 <div class="login-box">
   <h1>Вход в систему</h1>
   <p class="muted">Подбор конфигурации сервера для библиотечной информационной системы</p>
-  <form method="post">
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>Логин<input name="login" value="{{ login }}" autofocus></label>
     <label>Пароль<input name="password" type="password"></label>
     <button class="btn primary">Войти</button>

@@ -4,7 +4,7 @@
 <table class="grid"><thead><tr><th>№</th><th>Логин</th><th>ФИО</th><th>Роль</th></tr></thead><tbody>
 {% for u in rows %}<tr><td>{{ u.id }}</td><td>{{ u.login }}</td><td>{{ u.full_name }}</td><td>{{ 'администратор' if u.role == 'admin' else 'инженер' }}</td></tr>{% endfor %}
 </tbody></table>
-<form method="post" class="card"><h2>Новый пользователь</h2>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Новый пользователь</h2>
 <div class="cols4"><label>Логин<input name="login"></label><label>ФИО<input name="full_name"></label>
 <label>Пароль (от 8 символов)<input name="password" type="password"></label>
 <label>Роль<select name="role"><option value="engineer">инженер</option><option value="admin">администратор</option></select></label></div>

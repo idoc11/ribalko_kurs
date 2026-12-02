@@ -2,7 +2,7 @@
 {% block body %}
 <div class="head-row"><h1>{{ s.name }}</h1>
 <div><a class="btn" href="{{ url_for('server_form', sid=s.id) }}">Изменить</a>
-{% if user.role == 'admin' %}<form class="inline" method="post" action="{{ url_for('server_delete', sid=s.id) }}" onsubmit="return confirm('Удалить конфигурацию?')"><button class="btn danger">Удалить</button></form>{% endif %}</div></div>
+{% if user.role == 'admin' %}<form class="inline" method="post" action="{{ url_for('server_delete', sid=s.id) }}" onsubmit="return confirm('Удалить конфигурацию?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger">Удалить</button></form>{% endif %}</div></div>
 <div class="cols2">
 <div class="card"><h2>Характеристики</h2>
 <table class="kv">

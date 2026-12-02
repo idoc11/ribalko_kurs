@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block body %}
 <h1>Сравнение и выбор конфигурации</h1>
-<form method="post" class="card">
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <div class="cols2">
 <div><h2>Варианты для сравнения</h2>
 <div class="pick">{% for s in servers %}<label class="cb"><input type="checkbox" name="ids" value="{{ s.id }}" {% if s.id in ids %}checked{% endif %}> {{ s.name }} <span class="muted">({{ '%.0f'|format(s.price_trub) }} тыс. ₽)</span></label>{% endfor %}</div></div>
