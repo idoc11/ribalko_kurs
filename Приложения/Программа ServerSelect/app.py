@@ -59,9 +59,11 @@ def csrf_token():
 def check_csrf():
     if request.method != "POST" or not app.config["CSRF_ENABLED"]:
         return
+    token = session.get("csrf", "")
     sent = request.form.get("csrf_token", "")
-    if not hmac.compare_digest(
-        sent.encode(), session.get("csrf", "").encode()
+    # пустой токен не принимается: иначе "" совпадёт с ""
+    if not token or not hmac.compare_digest(
+        sent.encode(), token.encode()
     ):
         abort(400)
 
@@ -198,12 +200,10 @@ def login():
         session.clear()
         session["user_id"] = row["id"]
         flash(f"Добро пожаловать, {row['full_name']}", "ok")
+        target = request.args.get("next", "")
         # переход только на страницы этого же сайта
-        return redirect(
-            local_url(
-                request.args.get("next", ""), url_for("servers")
-            )
-        )
+        target = local_url(target, url_for("servers"))
+        return redirect(target)
     return render_template("login.html", login="")
 
 
@@ -499,15 +499,15 @@ def criteria():
                 ).strip()
                 target = parse_float(t_raw) if t_raw else None
                 if (
-                    weight < 0
+                    not 0 <= weight <= 1000
                     or rank < 1
                     or (target is not None and target <= 0)
                 ):
                     raise ValueError
             except ValueError:
                 errors.append(
-                    f"Критерий {c['code']}: вес ≥ 0, ранг ≥ 1,"
-                    " порог > 0"
+                    f"Критерий {c['code']}: вес от 0 до 1000,"
+                    " ранг ≥ 1, порог > 0"
                 )
                 continue
             direction = request.form.get(
@@ -703,7 +703,12 @@ def compare():
             ),
             400,
         )
-    if form.get("save") and result["best"]:
+    # сохранение изменяет данные — только запросом POST
+    if (
+        request.method == "POST"
+        and form.get("save")
+        and result["best"]
+    ):
         conn = get_db()
         title = (
             form.get("title", "").strip() or "Расчёт без названия"

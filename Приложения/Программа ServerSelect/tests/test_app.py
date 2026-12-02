@@ -426,7 +426,7 @@ class TestSecurity(BaseCase):
         self.client.get("/login")
         with self.client.session_transaction() as sess:
             token = sess["csrf"]
-        data = {"login": "engineer", "password": "Engineer2026!"}
+        data = {"login": "admin", "password": "Admin2026!"}
         r = self.client.post("/login", data=data)
         self.assertEqual(r.status_code, 400)
         self.assertIn("Форма устарела", self.text(r))
@@ -434,6 +434,32 @@ class TestSecurity(BaseCase):
             "/login", data=dict(data, csrf_token=token)
         )
         self.assertEqual(r.status_code, 302)
+        # после входа токена в сессии нет, пока не открыта форма:
+        # пустой токен не должен совпасть с пустым
+        with self.client.session_transaction() as sess:
+            self.assertNotIn("csrf", sess)
+        user = {
+            "login": "hacker",
+            "full_name": "X",
+            "password": "12345678",
+            "role": "admin",
+        }
+        r = self.client.post("/users", data=user)
+        self.assertEqual(r.status_code, 400)
+        # сохранение расчёта ссылкой (GET) не выполняется
+        r = self.client.get(
+            "/compare?run=1&ids=1&ids=2&save=1&title=GET"
+        )
+        self.assertEqual(r.status_code, 200)
+        conn = db.connect(self.path)
+        n_users = conn.execute(
+            "SELECT COUNT(*) FROM users WHERE login = 'hacker'"
+        ).fetchone()[0]
+        n_calc = conn.execute(
+            "SELECT COUNT(*) FROM calculations WHERE title = 'GET'"
+        ).fetchone()[0]
+        conn.close()
+        self.assertEqual((n_users, n_calc), (0, 0))
 
     def test_34_inf_and_nan_rejected(self):
         self.login("admin", "Admin2026!")
@@ -447,13 +473,19 @@ class TestSecurity(BaseCase):
         r = self.client.post(
             "/criteria", data=data, follow_redirects=True
         )
-        self.assertIn("вес ≥ 0", self.text(r))
+        self.assertIn("вес от 0 до 1000", self.text(r))
         conn = db.connect(self.path)
         weights = [
             x[0] for x in conn.execute("SELECT weight FROM criteria")
         ]
         conn.close()
         self.assertTrue(all(w < 1 for w in weights))
+        for c in rows:
+            data[f"weight_{c['id']}"] = "1e308"
+        r = self.client.post(
+            "/criteria", data=data, follow_redirects=True
+        )
+        self.assertIn("вес от 0 до 1000", self.text(r))
         r = self.client.post(
             "/requirements",
             data={"req_1": "nan"},

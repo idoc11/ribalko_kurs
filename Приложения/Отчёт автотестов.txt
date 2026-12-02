@@ -37,6 +37,6 @@ test_14_delete_only_admin (tests.test_app.TestServers.test_14_delete_only_admin)
 test_15_not_found (tests.test_app.TestServers.test_15_not_found) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 44.506s
+Ran 37 tests in 49.067s
 
 OK
