@@ -1,69 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1120" viewBox="0 0 960 1120" font-family="DejaVu Sans" font-size="15"><rect width="100%" height="100%" fill="white"/>
-<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs>
-<rect x="10" y="10" width="940" height="1100" fill="none" stroke="black" stroke-width="1.5"/>
-<line x1="400" y1="10" x2="400" y2="1110" stroke="black" stroke-width="1.5"/>
-<line x1="10" y1="52" x2="950" y2="52" stroke="black" stroke-width="1.5"/>
-<text x="205" y="38" text-anchor="middle" font-weight="bold" font-size="17">Инженер</text>
-<text x="680" y="38" text-anchor="middle" font-weight="bold" font-size="17">Система</text>
-<circle cx="205" cy="85" r="11" fill="black"/>
-<rect x="70.0" y="123" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="205" y="146.0" text-anchor="middle">Открыть страницу</text>
-<text x="205" y="164.0" text-anchor="middle">«Сравнение и выбор»</text>
-<rect x="70.0" y="208" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="205" y="231.0" text-anchor="middle">Отметить варианты</text>
-<text x="205" y="249.0" text-anchor="middle">для сравнения</text>
-<rect x="70.0" y="293" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="205" y="325.0" text-anchor="middle">Изменить веса критериев</text>
-<rect x="70.0" y="378" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="205" y="410.0" text-anchor="middle">Нажать «Рассчитать»</text>
-<rect x="545.0" y="378" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="680" y="410.0" text-anchor="middle">Проверить данные</text>
-<polygon points="680,462 698,480 680,498 662,480" fill="white" stroke="black" stroke-width="1.4"/>
-<rect x="450.0" y="543" width="220" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="560" y="566.0" text-anchor="middle">Вывести сообщение</text>
-<text x="560" y="584.0" text-anchor="middle">об ошибке</text>
-<rect x="70.0" y="543" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="205" y="575.0" text-anchor="middle">Исправить ввод</text>
-<rect x="680.0" y="543" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="800" y="566.0" text-anchor="middle">Отсеять варианты</text>
-<text x="800" y="584.0" text-anchor="middle">по требованиям</text>
-<rect x="680.0" y="628" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="800" y="660.0" text-anchor="middle">Нормировать показатели</text>
-<rect x="680.0" y="713" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="800" y="736.0" text-anchor="middle">Вычислить оценки F</text>
-<text x="800" y="754.0" text-anchor="middle">и упорядочить</text>
-<rect x="680.0" y="798" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="800" y="821.0" text-anchor="middle">Показать рейтинг</text>
-<text x="800" y="839.0" text-anchor="middle">и диаграмму</text>
-<rect x="70.0" y="798" width="270" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="205" y="830.0" text-anchor="middle">Просмотреть рейтинг</text>
-<polygon points="205,887 223,905 205,923 187,905" fill="white" stroke="black" stroke-width="1.4"/>
-<rect x="560.0" y="948" width="240" height="54" rx="20" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="680" y="971.0" text-anchor="middle">Записать расчёт</text>
-<text x="680" y="989.0" text-anchor="middle">в журнал</text>
-<polygon points="205,1017 223,1035 205,1053 187,1035" fill="white" stroke="black" stroke-width="1.4"/>
-<circle cx="205" cy="1090" r="13" fill="white" stroke="black" stroke-width="1.6"/><circle cx="205" cy="1090" r="8" fill="black"/>
-<polyline points="205,96 205,123" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="205,177 205,208" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="205,262 205,293" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="205,347 205,378" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="340,405 545,405" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="680,432 680,462" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="662,480 560,480 560,543" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<text x="430" y="470" text-anchor="start" font-size="14">[нет вариантов или Σw = 0]</text>
-<polyline points="698,480 800,480 800,543" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<text x="705" y="470" text-anchor="start" font-size="14">[данные корректны]</text>
-<polyline points="450,570 340,570" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="70,570 50,570 50,405 70,405" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="800,597 800,628" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="800,682 800,713" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="800,767 800,798" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="680,825 340,825" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="205,852 205,887" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="223,905 680,905 680,948" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<text x="240" y="896" text-anchor="start" font-size="14">[сохранить]</text>
-<polyline points="205,923 205,1017" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<text x="212" y="975" text-anchor="start" font-size="14">[не сохранять]</text>
-<polyline points="560,975 450,975 450,1035 223,1035" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
-<polyline points="205,1053 205,1077" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.3 (20261206.1658)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="312pt" height="495pt"
+ viewBox="0.00 0.00 312.00 495.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 484.16)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-10.8,10.8 -10.8,-484.16 301.01,-484.16 301.01,10.8 -10.8,10.8"/>
+<!-- st -->
+<g id="node1" class="node">
+<title>st</title>
+<ellipse fill="black" stroke="#24465e" cx="145.11" cy="-466.16" rx="7.2" ry="7.2"/>
+</g>
+<!-- a -->
+<g id="node2" class="node">
+<title>a</title>
+<path fill="none" stroke="#24465e" d="M263.21,-421.96C263.21,-421.96 27,-421.96 27,-421.96 21,-421.96 15,-415.96 15,-409.96 15,-409.96 15,-397.96 15,-397.96 15,-391.96 21,-385.96 27,-385.96 27,-385.96 263.21,-385.96 263.21,-385.96 269.21,-385.96 275.21,-391.96 275.21,-397.96 275.21,-397.96 275.21,-409.96 275.21,-409.96 275.21,-415.96 269.21,-421.96 263.21,-421.96"/>
+<text xml:space="preserve" text-anchor="middle" x="145.11" y="-398.56" font-family="Arial" font-size="18.00">Инженер выбирает варианты</text>
+</g>
+<!-- st&#45;&gt;a -->
+<g id="edge1" class="edge">
+<title>st&#45;&gt;a</title>
+<path fill="none" stroke="#23485e" d="M145.11,-458.53C145.11,-458.53 145.11,-431.36 145.11,-431.36"/>
+<polygon fill="#23485e" stroke="#23485e" points="147.73,-431.36 145.11,-423.86 142.48,-431.36 147.73,-431.36"/>
+</g>
+<!-- b -->
+<g id="node3" class="node">
+<title>b</title>
+<path fill="none" stroke="#24465e" d="M278.21,-348.96C278.21,-348.96 12,-348.96 12,-348.96 6,-348.96 0,-342.96 0,-336.96 0,-336.96 0,-324.96 0,-324.96 0,-318.96 6,-312.96 12,-312.96 12,-312.96 278.21,-312.96 278.21,-312.96 284.21,-312.96 290.21,-318.96 290.21,-324.96 290.21,-324.96 290.21,-336.96 290.21,-336.96 290.21,-342.96 284.21,-348.96 278.21,-348.96"/>
+<text xml:space="preserve" text-anchor="middle" x="145.11" y="-325.56" font-family="Arial" font-size="18.00">Система проверяет требования</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge2" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#23485e" d="M145.11,-385.54C145.11,-385.54 145.11,-358.39 145.11,-358.39"/>
+<polygon fill="#23485e" stroke="#23485e" points="147.73,-358.39 145.11,-350.89 142.48,-358.39 147.73,-358.39"/>
+</g>
+<!-- c -->
+<g id="node4" class="node">
+<title>c</title>
+<path fill="none" stroke="#24465e" d="M263.21,-275.96C263.21,-275.96 27,-275.96 27,-275.96 21,-275.96 15,-269.96 15,-263.96 15,-263.96 15,-251.96 15,-251.96 15,-245.96 21,-239.96 27,-239.96 27,-239.96 263.21,-239.96 263.21,-239.96 269.21,-239.96 275.21,-245.96 275.21,-251.96 275.21,-251.96 275.21,-263.96 275.21,-263.96 275.21,-269.96 269.21,-275.96 263.21,-275.96"/>
+<text xml:space="preserve" text-anchor="middle" x="145.11" y="-252.56" font-family="Arial" font-size="18.00">Система вычисляет рейтинг</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge3" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#23485e" d="M145.11,-312.54C145.11,-312.54 145.11,-285.39 145.11,-285.39"/>
+<polygon fill="#23485e" stroke="#23485e" points="147.73,-285.39 145.11,-277.89 142.48,-285.39 147.73,-285.39"/>
+</g>
+<!-- q -->
+<g id="node5" class="node">
+<title>q</title>
+<path fill="none" stroke="#24465e" d="M133.61,-199.52C133.61,-199.52 36.41,-170.4 36.41,-170.4 30.67,-168.68 30.67,-165.24 36.41,-163.52 36.41,-163.52 133.61,-134.4 133.61,-134.4 139.36,-132.68 150.85,-132.68 156.6,-134.4 156.6,-134.4 253.8,-163.52 253.8,-163.52 259.55,-165.24 259.55,-168.68 253.8,-170.4 253.8,-170.4 156.6,-199.52 156.6,-199.52 150.85,-201.24 139.36,-201.24 133.61,-199.52"/>
+<text xml:space="preserve" text-anchor="middle" x="145.11" y="-161.56" font-family="Arial" font-size="18.00">Сохранить?</text>
+</g>
+<!-- c&#45;&gt;q -->
+<g id="edge4" class="edge">
+<title>c&#45;&gt;q</title>
+<path fill="none" stroke="#23485e" d="M145.11,-239.54C145.11,-239.54 145.11,-212.41 145.11,-212.41"/>
+<polygon fill="#23485e" stroke="#23485e" points="147.73,-212.41 145.11,-204.91 142.48,-212.41 147.73,-212.41"/>
+</g>
+<!-- s -->
+<g id="node6" class="node">
+<title>s</title>
+<path fill="none" stroke="#24465e" d="M153.2,-93.96C153.2,-93.96 17.01,-93.96 17.01,-93.96 11.01,-93.96 5.01,-87.96 5.01,-81.96 5.01,-81.96 5.01,-69.96 5.01,-69.96 5.01,-63.96 11.01,-57.96 17.01,-57.96 17.01,-57.96 153.2,-57.96 153.2,-57.96 159.2,-57.96 165.2,-63.96 165.2,-69.96 165.2,-69.96 165.2,-81.96 165.2,-81.96 165.2,-87.96 159.2,-93.96 153.2,-93.96"/>
+<text xml:space="preserve" text-anchor="middle" x="85.11" y="-70.56" font-family="Arial" font-size="18.00">Запись в журнал</text>
+</g>
+<!-- q&#45;&gt;s -->
+<g id="edge5" class="edge">
+<title>q&#45;&gt;s</title>
+<path fill="none" stroke="#23485e" d="M95.06,-145.85C95.06,-145.85 95.06,-103.2 95.06,-103.2"/>
+<polygon fill="#23485e" stroke="#23485e" points="97.68,-103.2 95.06,-95.7 92.43,-103.2 97.68,-103.2"/>
+<text xml:space="preserve" text-anchor="middle" x="88.06" y="-111.93" font-family="Times,serif" font-size="14.00">Да</text>
+</g>
+<!-- f -->
+<g id="node7" class="node">
+<title>f</title>
+<ellipse fill="black" stroke="#24465e" cx="145.11" cy="-10.48" rx="6.48" ry="6.48"/>
+<ellipse fill="none" stroke="#24465e" cx="145.11" cy="-10.48" rx="10.48" ry="10.48"/>
+</g>
+<!-- q&#45;&gt;f -->
+<g id="edge6" class="edge">
+<title>q&#45;&gt;f</title>
+<path fill="none" stroke="#23485e" d="M215.25,-151.62C215.25,-112.13 215.25,-10 215.25,-10 215.25,-10 165.08,-10 165.08,-10"/>
+<polygon fill="#23485e" stroke="#23485e" points="165.08,-7.38 157.58,-10 165.08,-12.63 165.08,-7.38"/>
+<text xml:space="preserve" text-anchor="middle" x="204.75" y="-59.93" font-family="Times,serif" font-size="14.00">Нет</text>
+</g>
+<!-- s&#45;&gt;f -->
+<g id="edge7" class="edge">
+<title>s&#45;&gt;f</title>
+<path fill="none" stroke="#23485e" d="M145.11,-57.72C145.11,-57.72 145.11,-30.46 145.11,-30.46"/>
+<polygon fill="#23485e" stroke="#23485e" points="147.73,-30.46 145.11,-22.96 142.48,-30.46 147.73,-30.46"/>
+</g>
+</g>
 </svg>

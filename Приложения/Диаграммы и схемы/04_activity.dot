@@ -1,0 +1,8 @@
+digraph G { graph [bgcolor=white splines=ortho nodesep=0.36 ranksep=0.52 pad=0.15]; node [shape=box fontname="Arial" fontsize=18 color="#24465e" margin="0.14,0.10"]; edge [color="#23485e" arrowsize=0.75];
+node[style=rounded]
+ st[shape=circle width=.2 style=filled fillcolor=black label=""];a[label="Инженер выбирает варианты"]
+ b[label="Система проверяет требования"];c[label="Система вычисляет рейтинг"]
+ q[shape=diamond label="Сохранить?"];s[label="Запись в журнал"]
+ f[shape=doublecircle width=.18 label="" style=filled fillcolor=black]
+ st->a->b->c->q;q->s[xlabel="Да"];q->f[xlabel="Нет"];s->f
+}

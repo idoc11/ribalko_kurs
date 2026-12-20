@@ -1,10 +1,5 @@
-digraph G { rankdir=LR; nodesep=0.4; node [fontname="DejaVu Sans" fontsize=11 shape=box style="rounded"]; edge [fontname="DejaVu Sans" fontsize=10];
-subgraph cluster_c { label="Клиент"; fontname="DejaVu Sans"; style=dashed; br [label="Веб-браузер\n(HTML, CSS, SVG)"]; }
-subgraph cluster_s { label="Сервер приложения (Python 3, Flask)"; fontname="DejaVu Sans"; style=dashed;
- app [label="app.py\nмаршруты, проверка ввода,\nразграничение прав"];
- tpl [label="templates/*.html\nшаблоны Jinja2"];
- calc [label="calc.py\nформулы (4)–(12),\nправило Фишберна"];
- dbm [label="db.py\nсоздание и заполнение БД"]; }
-dbf [shape=cylinder label="server_select.db\nSQLite 3"];
-br->app [label="HTTP-запрос"]; app->br [label="HTML-страница"]; app->tpl; app->calc; app->dbm; dbm->dbf; app->dbf [label="SQL"];
+digraph G { graph [bgcolor=white splines=ortho nodesep=0.36 ranksep=0.52 pad=0.15]; node [shape=box fontname="Arial" fontsize=18 color="#24465e" margin="0.14,0.10"]; edge [color="#23485e" arrowsize=0.75];
+node[shape=component]
+ a[label="Браузер"];b[label="Flask · app.py"];c[label="Шаблоны Jinja2"];e[label="Оценка · calc.py"];f[label="Данные · db.py"];g[label="SQLite"]
+ a->b[xlabel="HTTP"];b->c;b->e;b->f;f->g
 }

@@ -1,0 +1,3 @@
+digraph G { graph [bgcolor=white splines=ortho nodesep=0.36 ranksep=0.52 pad=0.15]; node [shape=box fontname="Arial" fontsize=18 color="#24465e" margin="0.14,0.10"]; edge [color="#23485e" arrowsize=0.75];
+a[label="Вход"];b[label="Конфигурации"];c[label="Карточка"];e[label="Форма"];f[label="Сравнение"];h[label="Журнал"];i[label="Отчёт"];j[label="Критерии"];k[label="Пользователи"];m[label="Структура БД"];a->b;b->c->e;b->f->h->i;b->j;j->k[style=invis];b->k;b->m
+}

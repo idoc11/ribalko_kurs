@@ -1,65 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" font-family="DejaVu Sans" font-size="14"><rect width="100%" height="100%" fill="white"/>
-<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="black"/></marker></defs>
-<rect x="230" y="20" width="550" height="640" fill="none" stroke="black" stroke-width="1.5"/>
-<text x="505" y="50" text-anchor="middle" font-weight="bold">ИС «Выбор конфигурации сервера для БИС»</text>
-<ellipse cx="360" cy="100" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="105.0" text-anchor="middle" font-size="13">Войти в систему</text>
-<ellipse cx="360" cy="175" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="172.0" text-anchor="middle" font-size="13">Просмотреть</text>
-<text x="360" y="188.0" text-anchor="middle" font-size="13">конфигурации</text>
-<ellipse cx="360" cy="255" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="252.0" text-anchor="middle" font-size="13">Добавить / изменить</text>
-<text x="360" y="268.0" text-anchor="middle" font-size="13">конфигурацию</text>
-<ellipse cx="360" cy="335" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="332.0" text-anchor="middle" font-size="13">Выполнить сравнение</text>
-<text x="360" y="348.0" text-anchor="middle" font-size="13">и выбор</text>
-<ellipse cx="360" cy="415" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="412.0" text-anchor="middle" font-size="13">Сохранить расчёт</text>
-<text x="360" y="428.0" text-anchor="middle" font-size="13">в журнал</text>
-<ellipse cx="360" cy="495" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="492.0" text-anchor="middle" font-size="13">Сформировать отчёт</text>
-<text x="360" y="508.0" text-anchor="middle" font-size="13">и CSV</text>
-<ellipse cx="360" cy="590" rx="110.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="360" y="587.0" text-anchor="middle" font-size="13">Просмотреть</text>
-<text x="360" y="603.0" text-anchor="middle" font-size="13">структуру БД</text>
-<ellipse cx="660" cy="175" rx="100.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="660" y="172.0" text-anchor="middle" font-size="13">Найти</text>
-<text x="660" y="188.0" text-anchor="middle" font-size="13">конфигурацию</text>
-<ellipse cx="660" cy="255" rx="100.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="660" y="252.0" text-anchor="middle" font-size="13">Проверить</text>
-<text x="660" y="268.0" text-anchor="middle" font-size="13">введённые данные</text>
-<ellipse cx="660" cy="335" rx="100.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="660" y="332.0" text-anchor="middle" font-size="13">Изменить веса</text>
-<text x="660" y="348.0" text-anchor="middle" font-size="13">для расчёта</text>
-<ellipse cx="660" cy="415" rx="100.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="660" y="412.0" text-anchor="middle" font-size="13">Настроить критерии</text>
-<text x="660" y="428.0" text-anchor="middle" font-size="13">и требования</text>
-<ellipse cx="660" cy="485" rx="100.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="660" y="482.0" text-anchor="middle" font-size="13">Удалить</text>
-<text x="660" y="498.0" text-anchor="middle" font-size="13">конфигурацию</text>
-<ellipse cx="660" cy="555" rx="100.0" ry="24" fill="white" stroke="black" stroke-width="1.4"/>
-<text x="660" y="552.0" text-anchor="middle" font-size="13">Управлять</text>
-<text x="660" y="568.0" text-anchor="middle" font-size="13">пользователями</text>
-<g stroke="black" stroke-width="1.6" fill="none"><circle cx="100" cy="230" r="13"/><line x1="100" y1="243" x2="100" y2="280"/><line x1="78" y1="257" x2="122" y2="257"/><line x1="100" y1="280" x2="82" y2="310"/><line x1="100" y1="280" x2="118" y2="310"/></g>
-<text x="100" y="330" text-anchor="middle">Инженер</text>
-<text x="100" y="347" text-anchor="middle">(специалист ИТ)</text>
-<g stroke="black" stroke-width="1.6" fill="none"><circle cx="900" cy="380" r="13"/><line x1="900" y1="393" x2="900" y2="430"/><line x1="878" y1="407" x2="922" y2="407"/><line x1="900" y1="430" x2="882" y2="460"/><line x1="900" y1="430" x2="918" y2="460"/></g>
-<text x="900" y="480" text-anchor="middle">Администратор</text>
-<line x1="125" y1="270" x2="250.0" y2="100" stroke="black" stroke-width="1.1"/>
-<line x1="125" y1="270" x2="250.0" y2="175" stroke="black" stroke-width="1.1"/>
-<line x1="125" y1="270" x2="250.0" y2="255" stroke="black" stroke-width="1.1"/>
-<line x1="125" y1="270" x2="250.0" y2="335" stroke="black" stroke-width="1.1"/>
-<line x1="125" y1="270" x2="250.0" y2="415" stroke="black" stroke-width="1.1"/>
-<line x1="125" y1="270" x2="250.0" y2="495" stroke="black" stroke-width="1.1"/>
-<line x1="125" y1="270" x2="250.0" y2="590" stroke="black" stroke-width="1.1"/>
-<line x1="875" y1="420" x2="760.0" y2="415" stroke="black" stroke-width="1.1"/>
-<line x1="875" y1="420" x2="760.0" y2="485" stroke="black" stroke-width="1.1"/>
-<line x1="875" y1="420" x2="760.0" y2="555" stroke="black" stroke-width="1.1"/>
-<polyline points="900,500 900,690 30,690 30,265 64,265" fill="none" stroke="black" stroke-width="1.2"/><polygon points="80,265 64,257 64,273" fill="white" stroke="black" stroke-width="1.2"/>
-<line x1="470.0" y1="255" x2="556.0" y2="255" stroke="black" stroke-dasharray="6,4" marker-end="url(#ar)"/>
-<text x="515.0" y="246" text-anchor="middle" font-size="11">«include»</text>
-<line x1="560.0" y1="335" x2="474.0" y2="335" stroke="black" stroke-dasharray="6,4" marker-end="url(#ar)"/>
-<text x="515.0" y="326" text-anchor="middle" font-size="11">«extend»</text>
-<line x1="560.0" y1="175" x2="474.0" y2="175" stroke="black" stroke-dasharray="6,4" marker-end="url(#ar)"/>
-<text x="515.0" y="166" text-anchor="middle" font-size="11">«extend»</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.3 (20261206.1658)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="473pt" height="547pt"
+ viewBox="0.00 0.00 473.00 547.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.8 535.8)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-10.8,10.8 -10.8,-535.8 461.74,-535.8 461.74,10.8 -10.8,10.8"/>
+<g id="clust1" class="cluster">
+<title>cluster_system</title>
+<polygon fill="white" stroke="black" points="179.19,-8 179.19,-517 442.94,-517 442.94,-8 179.19,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-498.6" font-family="Arial" font-size="16.00">Выбор сервера</text>
+</g>
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<polygon fill="none" stroke="#24465e" points="120.18,-407.8 30.01,-407.8 30.01,-350.2 120.18,-350.2 120.18,-407.8"/>
+<text xml:space="preserve" text-anchor="middle" x="75.09" y="-384.4" font-family="Arial" font-size="18.00">«актёр»</text>
+<text xml:space="preserve" text-anchor="middle" x="75.09" y="-362.8" font-family="Arial" font-size="18.00">Инженер</text>
+</g>
+<!-- x -->
+<g id="node3" class="node">
+<title>x</title>
+<ellipse fill="none" stroke="#24465e" cx="311.06" cy="-302" rx="102.66" ry="25.46"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-296.6" font-family="Arial" font-size="18.00">Вести каталог</text>
+</g>
+<!-- a&#45;&gt;x -->
+<g id="edge2" class="edge">
+<title>a&#45;&gt;x</title>
+<path fill="none" stroke="#23485e" d="M89.94,-349.89C89.94,-328.08 89.94,-302 89.94,-302 89.94,-302 150.3,-302 207.95,-302"/>
+</g>
+<!-- y -->
+<g id="node4" class="node">
+<title>y</title>
+<ellipse fill="none" stroke="#24465e" cx="311.06" cy="-379" rx="123.88" ry="25.46"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-373.6" font-family="Arial" font-size="18.00">Сравнить серверы</text>
+</g>
+<!-- a&#45;&gt;y -->
+<g id="edge3" class="edge">
+<title>a&#45;&gt;y</title>
+<path fill="none" stroke="#23485e" d="M120.59,-379C139.74,-379 163.05,-379 186.71,-379"/>
+</g>
+<!-- z -->
+<g id="node5" class="node">
+<title>z</title>
+<ellipse fill="none" stroke="#24465e" cx="311.06" cy="-456" rx="116.81" ry="25.46"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-450.6" font-family="Arial" font-size="18.00">Сохранить отчёт</text>
+</g>
+<!-- a&#45;&gt;z -->
+<g id="edge4" class="edge">
+<title>a&#45;&gt;z</title>
+<path fill="none" stroke="#23485e" d="M74.94,-408.11C74.94,-429.92 74.94,-456 74.94,-456 74.94,-456 134.67,-456 194.04,-456"/>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<polygon fill="none" stroke="#24465e" points="150.19,-161.8 0,-161.8 0,-104.2 150.19,-104.2 150.19,-161.8"/>
+<text xml:space="preserve" text-anchor="middle" x="75.09" y="-138.4" font-family="Arial" font-size="18.00">«актёр»</text>
+<text xml:space="preserve" text-anchor="middle" x="75.09" y="-116.8" font-family="Arial" font-size="18.00">Администратор</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge1" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#23485e" d="M59.94,-162.19C59.94,-162.19 59.94,-340.84 59.94,-340.84"/>
+<polygon fill="none" stroke="#23485e" points="57.32,-340.84 59.94,-348.34 62.57,-340.84 57.32,-340.84"/>
+</g>
+<!-- p -->
+<g id="node6" class="node">
+<title>p</title>
+<ellipse fill="none" stroke="#24465e" cx="311.06" cy="-41" rx="116.81" ry="25.46"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-35.6" font-family="Arial" font-size="18.00">Задать критерии</text>
+</g>
+<!-- b&#45;&gt;p -->
+<g id="edge5" class="edge">
+<title>b&#45;&gt;p</title>
+<path fill="none" stroke="#23485e" d="M74.94,-103.89C74.94,-76.94 74.94,-41 74.94,-41 74.94,-41 134.67,-41 194.04,-41"/>
+</g>
+<!-- q -->
+<g id="node7" class="node">
+<title>q</title>
+<ellipse fill="none" stroke="#24465e" cx="311.06" cy="-133" rx="113.27" ry="40.73"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-138.4" font-family="Arial" font-size="18.00">Управлять</text>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-116.8" font-family="Arial" font-size="18.00">пользователями</text>
+</g>
+<!-- b&#45;&gt;q -->
+<g id="edge6" class="edge">
+<title>b&#45;&gt;q</title>
+<path fill="none" stroke="#23485e" d="M150.4,-133C165.38,-133 181.41,-133 197.33,-133"/>
+</g>
+<!-- r -->
+<g id="node8" class="node">
+<title>r</title>
+<ellipse fill="none" stroke="#24465e" cx="311.06" cy="-225" rx="109.73" ry="25.46"/>
+<text xml:space="preserve" text-anchor="middle" x="311.06" y="-219.6" font-family="Arial" font-size="18.00">Удалить запись</text>
+</g>
+<!-- b&#45;&gt;r -->
+<g id="edge7" class="edge">
+<title>b&#45;&gt;r</title>
+<path fill="none" stroke="#23485e" d="M134.94,-162.11C134.94,-189.06 134.94,-225 134.94,-225 134.94,-225 165.42,-225 201.02,-225"/>
+</g>
+</g>
 </svg>

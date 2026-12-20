@@ -1,0 +1,10 @@
+digraph G { graph [bgcolor=white splines=ortho nodesep=0.36 ranksep=0.52 pad=0.15]; node [shape=box fontname="Arial" fontsize=18 color="#24465e" margin="0.14,0.10"]; edge [color="#23485e" arrowsize=0.75];
+rankdir=LR
+ a[label="«актёр»\nИнженер"];b[label="«актёр»\nАдминистратор"]
+ subgraph cluster_system {label="Выбор сервера";fontname="Arial";fontsize=16
+ node[shape=ellipse]
+ x[label="Вести каталог"];y[label="Сравнить серверы"];z[label="Сохранить отчёт"]
+ p[label="Задать критерии"];q[label="Управлять\nпользователями"];r[label="Удалить запись"]}
+ b->a[arrowhead=empty constraint=false];{rank=same;a;b}
+ edge[dir=none];a->{x y z};b->{p q r}
+}
