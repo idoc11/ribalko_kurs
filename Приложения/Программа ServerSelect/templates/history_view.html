@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block body %}
-<div class="head-row"><h1>Отчёт о расчёте № {{ c.id }}</h1>
-<div><a class="btn" href="{{ url_for('history_csv', cid=c.id) }}">Скачать CSV</a> <button class="btn" onclick="window.print()">Печать</button></div></div>
+<div class="head-row"><h1>Отчёт о расчёте № {{ c.id_calculation }}</h1>
+<div><a class="btn" href="{{ url_for('history_csv', cid=c.id_calculation) }}">Скачать CSV</a> <button class="btn" onclick="window.print()">Печать</button></div></div>
 <div class="card">
 <p><b>Название:</b> {{ c.title }}<br><b>Дата:</b> {{ c.created_at[:16] }}<br><b>Автор:</b> {{ c.full_name }}<br>
 <b>Фильтр минимальных требований:</b> {{ 'применён' if c.use_filter else 'не применён' }}<br>

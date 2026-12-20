@@ -9,12 +9,12 @@
 {% for c in rows %}
 <tr {% if not c.active %}class="off"{% endif %}>
 <td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ fields.get(c.field, c.field) }}</td>
-<td><select name="dir_{{ c.id }}" {% if user.role != 'admin' %}disabled{% endif %}><option value="max" {% if c.direction=='max' %}selected{% endif %}>максимум ↑</option><option value="min" {% if c.direction=='min' %}selected{% endif %}>минимум ↓</option></select></td>
-<td><input class="w4" name="rank_{{ c.id }}" value="{{ c.rank }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
-<td><input class="w6" name="weight_{{ c.id }}" value="{{ c.weight }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><select name="dir_{{ c.id_criterion }}" {% if user.role != 'admin' %}disabled{% endif %}><option value="max" {% if c.direction=='max' %}selected{% endif %}>максимум ↑</option><option value="min" {% if c.direction=='min' %}selected{% endif %}>минимум ↓</option></select></td>
+<td><input class="w4" name="rank_{{ c.id_criterion }}" value="{{ c.rank }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><input class="w6" name="weight_{{ c.id_criterion }}" value="{{ c.weight }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
 <td>{{ '%.1f'|format(100 * c.weight / total) if c.active else '—' }}</td>
-<td><input class="w6" name="target_{{ c.id }}" value="{{ c.target if c.target is not none else '' }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
-<td><input type="checkbox" name="active_{{ c.id }}" {% if c.active %}checked{% endif %} {% if user.role != 'admin' %}disabled{% endif %}></td>
+<td><input class="w6" name="target_{{ c.id_criterion }}" value="{{ c.target if c.target is not none else '' }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><input type="checkbox" name="active_{{ c.id_criterion }}" {% if c.active %}checked{% endif %} {% if user.role != 'admin' %}disabled{% endif %}></td>
 </tr>{% endfor %}
 </tbody></table>
 {% if user.role == 'admin' %}
@@ -31,8 +31,8 @@
 <form method="post" action="{{ url_for('requirements_save') }}" class="card">
 <table class="grid"><thead><tr><th>Требование</th><th>Показатель</th><th>Условие</th><th>Значение</th><th>Действует</th></tr></thead><tbody>
 {% for r in reqs %}<tr {% if not r.active %}class="off"{% endif %}><td>{{ r.name }}</td><td>{{ fields.get(r.field, r.field) }}</td><td>{{ r.op }}</td>
-<td><input class="w6" name="req_{{ r.id }}" value="{{ '%g'|format(r.value) }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
-<td><input type="checkbox" name="ractive_{{ r.id }}" {% if r.active %}checked{% endif %} {% if user.role != 'admin' %}disabled{% endif %}></td></tr>{% endfor %}
+<td><input class="w6" name="req_{{ r.id_requirement }}" value="{{ '%g'|format(r.value) }}" {% if user.role != 'admin' %}readonly{% endif %}></td>
+<td><input type="checkbox" name="ractive_{{ r.id_requirement }}" {% if r.active %}checked{% endif %} {% if user.role != 'admin' %}disabled{% endif %}></td></tr>{% endfor %}
 </tbody></table>
 {% if user.role == 'admin' %}<div class="actions"><button class="btn primary">Сохранить требования</button></div>{% endif %}
 </form>

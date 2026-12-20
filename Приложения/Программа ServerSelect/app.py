@@ -52,12 +52,12 @@ def close_db(_exc):
 
 
 def current_user():
-    uid = session.get("user_id")
+    uid = session.get("id_user")
     if uid is None:
         return None
     return (
         get_db()
-        .execute("SELECT * FROM users WHERE id = ?", (uid,))
+        .execute("SELECT * FROM users WHERE id_user = ?", (uid,))
         .fetchone()
     )
 
@@ -101,7 +101,7 @@ def load_servers(only_ids=None):
     )
     servers = [calc.derive(r) for r in rows]
     if only_ids is not None:
-        servers = [s for s in servers if s["id"] in only_ids]
+        servers = [s for s in servers if s["id_server"] in only_ids]
     return servers
 
 
@@ -118,7 +118,7 @@ def load_requirements():
     return [
         dict(r)
         for r in get_db().execute(
-            "SELECT * FROM requirements ORDER BY id"
+            "SELECT * FROM requirements ORDER BY id_requirement"
         )
     ]
 
@@ -147,7 +147,7 @@ def login():
             flash("Неверный логин или пароль", "error")
             return render_template("login.html", login=login_)
         session.clear()
-        session["user_id"] = row["id"]
+        session["id_user"] = row["id_user"]
         flash(f"Добро пожаловать, {row['full_name']}", "ok")
         target = request.args.get("next", "")
         # переход только на страницы этого же сайта
@@ -308,7 +308,7 @@ def server_form(sid=None):
     server = None
     if sid is not None:
         server = conn.execute(
-            "SELECT * FROM servers WHERE id = ?", (sid,)
+            "SELECT * FROM servers WHERE id_server = ?", (sid,)
         ).fetchone()
         if server is None:
             abort(404)
@@ -329,11 +329,11 @@ def server_form(sid=None):
                 cur = conn.execute(
                     "INSERT INTO servers("
                     + ", ".join(fields)
-                    + ", created_by)"
+                    + ", id_user)"
                     " VALUES "
                     f"({', '.join('?' * len(fields))}, ?)",
                     [data[f] for f in fields]
-                    + [session["user_id"]],
+                    + [session["id_user"]],
                 )
                 sid = cur.lastrowid
                 flash("Конфигурация добавлена", "ok")
@@ -342,7 +342,7 @@ def server_form(sid=None):
                     "UPDATE servers SET "
                     + ", ".join(f + " = ?" for f in fields)
                     + ", updated_at = CURRENT_TIMESTAMP"
-                    " WHERE id = ?",
+                    " WHERE id_server = ?",
                     [data[f] for f in fields] + [sid],
                 )
                 flash("Изменения сохранены", "ok")
@@ -383,7 +383,7 @@ def server_toggle(sid):
     conn = get_db()
     conn.execute(
         "UPDATE servers SET in_compare = 1 - in_compare"
-        " WHERE id = ?",
+        " WHERE id_server = ?",
         (sid,),
     )
     conn.commit()
@@ -394,7 +394,7 @@ def server_toggle(sid):
 @admin_required
 def server_delete(sid):
     conn = get_db()
-    conn.execute("DELETE FROM servers WHERE id = ?", (sid,))
+    conn.execute("DELETE FROM servers WHERE id_server = ?", (sid,))
     conn.commit()
     flash("Конфигурация удалена", "ok")
     return redirect(url_for("servers"))
@@ -423,15 +423,15 @@ def criteria():
             )
             for c, w in zip(active, weights):
                 conn.execute(
-                    "UPDATE criteria SET weight = ? WHERE id = ?",
-                    (w, c["id"]),
+                    "UPDATE criteria SET weight = ? WHERE id_criterion = ?",
+                    (w, c["id_criterion"]),
                 )
             conn.commit()
             flash("Веса пересчитаны по правилу Фишберна", "ok")
             return redirect(url_for("criteria"))
         errors = []
         for c in rows:
-            cid = c["id"]
+            cid = c["id_criterion"]
             try:
                 weight = float(
                     request.form.get(f"weight_{cid}", "").replace(
@@ -466,7 +466,7 @@ def criteria():
             conn.execute(
                 "UPDATE criteria SET weight=?, rank=?, target=?,"
                 " direction=?, active=? "
-                "WHERE id=?",
+                "WHERE id_criterion=?",
                 (weight, rank, target, direction, active, cid),
             )
         new_name = request.form.get("new_name", "").strip()
@@ -518,17 +518,17 @@ def criteria():
 def requirements_save():
     conn = get_db()
     for r in load_requirements():
-        raw = request.form.get(f"req_{r['id']}", "").replace(
+        raw = request.form.get(f"req_{r['id_requirement']}", "").replace(
             ",", "."
         )
         active = (
-            1 if request.form.get(f"ractive_{r['id']}") else 0
+            1 if request.form.get(f"ractive_{r['id_requirement']}") else 0
         )
         try:
             conn.execute(
                 "UPDATE requirements SET value = ?, active = ?"
-                " WHERE id = ?",
-                (float(raw), active, r["id"]),
+                " WHERE id_requirement = ?",
+                (float(raw), active, r["id_requirement"]),
             )
         except ValueError:
             flash(
@@ -591,7 +591,7 @@ def run_comparison(form):
     crit = load_criteria()
     # веса можно изменить только для текущего расчёта
     for c in crit:
-        raw = form.get(f"w_{c['id']}")
+        raw = form.get(f"w_{c['id_criterion']}")
         if raw in (None, ""):
             continue
         try:
@@ -622,7 +622,7 @@ def compare():
             servers=servers_all,
             crit=crit,
             result=None,
-            ids=[s["id"] for s in servers_all if s["in_compare"]],
+            ids=[s["id_server"] for s in servers_all if s["in_compare"]],
             use_filter=True,
         )
     form = (
@@ -653,11 +653,11 @@ def compare():
             form.get("title", "").strip() or "Расчёт без названия"
         )
         cur = conn.execute(
-            "INSERT INTO calculations(user_id, title,"
-            " use_filter, weights_json, best_server_id)"
+            "INSERT INTO calculations(id_user, title,"
+            " use_filter, weights_json, id_server)"
             " VALUES (?,?,?,?,?)",
             (
-                session["user_id"],
+                session["id_user"],
                 title[:120],
                 int(use_filter),
                 json.dumps(
@@ -669,17 +669,17 @@ def compare():
                     },
                     ensure_ascii=False,
                 ),
-                result["best"]["server"]["id"],
+                result["best"]["server"]["id_server"],
             ),
         )
         for r in result["ranking"] + result["excluded"]:
             conn.execute(
-                "INSERT INTO calc_items(calc_id, server_id,"
+                "INSERT INTO calc_items(id_calculation, id_server,"
                 " server_name, score, place,"
                 " passed, reasons) VALUES (?,?,?,?,?,?,?)",
                 (
                     cur.lastrowid,
-                    r["server"]["id"],
+                    r["server"]["id_server"],
                     r["server"]["name"],
                     r.get("score"),
                     r.get("place"),
@@ -710,11 +710,11 @@ def history():
         .execute(
             "SELECT c.*, u.full_name, s.name AS best_name, "
             "(SELECT MAX(score) FROM calc_items i"
-            " WHERE i.calc_id = c.id) AS best_score "
+            " WHERE i.id_calculation = c.id_calculation) AS best_score "
             "FROM calculations c "
-            "JOIN users u ON u.id = c.user_id "
-            "LEFT JOIN servers s ON s.id = c.best_server_id "
-            "ORDER BY c.id DESC"
+            "JOIN users u ON u.id_user = c.id_user "
+            "LEFT JOIN servers s ON s.id_server = c.id_server "
+            "ORDER BY c.id_calculation DESC"
         )
         .fetchall()
     )
@@ -728,13 +728,13 @@ def history_view(cid):
     calc_row = conn.execute(
         "SELECT c.*, u.full_name FROM calculations c "
         "JOIN users u "
-        "ON u.id = c.user_id WHERE c.id = ?",
+        "ON u.id_user = c.id_user WHERE c.id_calculation = ?",
         (cid,),
     ).fetchone()
     if calc_row is None:
         abort(404)
     items = conn.execute(
-        "SELECT * FROM calc_items WHERE calc_id = ? "
+        "SELECT * FROM calc_items WHERE id_calculation = ? "
         "ORDER BY passed DESC, place",
         (cid,),
     ).fetchall()
@@ -753,7 +753,7 @@ def history_csv(cid):
     items = (
         get_db()
         .execute(
-            "SELECT * FROM calc_items WHERE calc_id = ? "
+            "SELECT * FROM calc_items WHERE id_calculation = ? "
             "ORDER BY passed DESC, place",
             (cid,),
         )
@@ -838,7 +838,7 @@ def users():
                 flash("Логин уже занят", "error")
         return redirect(url_for("users"))
     rows = conn.execute(
-        "SELECT id, login, full_name, role FROM users ORDER BY id"
+        "SELECT id_user, login, full_name, role FROM users ORDER BY id_user"
     ).fetchall()
     return render_template("users.html", rows=rows)
 

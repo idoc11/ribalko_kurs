@@ -278,8 +278,8 @@ CALCS = [
 
 def seed_calculations(conn, user_ids):
     """Заполнение журнала расчётами, выполненными по методике."""
-    rows = conn.execute("SELECT * FROM servers ORDER BY id")
-    servers = {r["id"]: derive(r) for r in rows}
+    rows = conn.execute("SELECT * FROM servers ORDER BY id_server")
+    servers = {r["id_server"]: derive(r) for r in rows}
     base = [
         dict(r)
         for r in conn.execute(
@@ -308,8 +308,8 @@ def seed_calculations(conn, user_ids):
             k: round(v, 4) for k, v in res["weights"].items()
         }
         cur = conn.execute(
-            "INSERT INTO calculations(user_id, created_at, title,"
-            " use_filter, weights_json, best_server_id)"
+            "INSERT INTO calculations(id_user, created_at, title,"
+            " use_filter, weights_json, id_server)"
             " VALUES (?,?,?,?,?,?)",
             (
                 user_ids[login],
@@ -317,17 +317,17 @@ def seed_calculations(conn, user_ids):
                 title,
                 use_filter,
                 json.dumps(weights, ensure_ascii=False),
-                res["best"]["server"]["id"],
+                res["best"]["server"]["id_server"],
             ),
         )
         for r in res["ranking"] + res["excluded"]:
             conn.execute(
-                "INSERT INTO calc_items(calc_id, server_id,"
+                "INSERT INTO calc_items(id_calculation, id_server,"
                 " server_name, score, place, passed, reasons)"
                 " VALUES (?,?,?,?,?,?,?)",
                 (
                     cur.lastrowid,
-                    r["server"]["id"],
+                    r["server"]["id_server"],
                     r["server"]["name"],
                     r.get("score"),
                     r.get("place"),
@@ -355,7 +355,7 @@ def init_db(path=None, force=False):
             (login, generate_password_hash(pwd), name, role),
         )
         user_ids[login] = cur.lastrowid
-    cols = ", ".join(SERVER_FIELDS + ["created_by"])
+    cols = ", ".join(SERVER_FIELDS + ["id_user"])
     marks = ", ".join("?" * (len(SERVER_FIELDS) + 1))
     for row in SERVERS:
         conn.execute(

@@ -190,7 +190,7 @@ class TestCalculation(BaseCase):
         conn = db.connect(self.path)
         s = calc.derive(
             conn.execute(
-                "SELECT * FROM servers WHERE id = 3"
+                "SELECT * FROM servers WHERE id_server = 3"
             ).fetchone()
         )
         conn.close()
@@ -380,7 +380,7 @@ class TestData(BaseCase):
             "calc_items",
         ):
             self.assertIn(name, t)
-        self.assertIn("ВК → users.id", t)
+        self.assertIn("ВК → users.id_user", t)
 
     def test_31_each_table_has_15_rows(self):
         conn = db.connect(self.path)
@@ -405,7 +405,7 @@ class TestData(BaseCase):
             "SELECT * FROM requirements"
         ).fetchall()
         conn.close()
-        data = {f"req_{r['id']}": str(r["value"]) for r in reqs}
+        data = {f"req_{r['id_requirement']}": str(r["value"]) for r in reqs}
         # оставить действующим только требование к потокам
         data["ractive_1"] = "on"
         self.client.post("/requirements", data=data)

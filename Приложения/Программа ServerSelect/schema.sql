@@ -2,7 +2,7 @@
 -- СУБД: SQLite 3
 
 CREATE TABLE users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_user INTEGER PRIMARY KEY AUTOINCREMENT,
     login VARCHAR(30)  NOT NULL UNIQUE,
     password_hash VARCHAR(200) NOT NULL,
     full_name VARCHAR(100) NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE servers (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_server INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100) NOT NULL UNIQUE,
     vendor VARCHAR(60)  NOT NULL,
     form_factor VARCHAR(20)  NOT NULL,
@@ -60,13 +60,13 @@ CREATE TABLE servers (
     cons TEXT,
     in_compare INTEGER NOT NULL DEFAULT 0
         CHECK (in_compare IN (0, 1)),
-    created_by INTEGER
-        REFERENCES users(id),
+    id_user INTEGER
+        REFERENCES users(id_user),
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE criteria (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_criterion INTEGER PRIMARY KEY AUTOINCREMENT,
     code VARCHAR(5)   NOT NULL UNIQUE,
     name VARCHAR(60)  NOT NULL,
     field VARCHAR(30)  NOT NULL,
@@ -83,7 +83,7 @@ CREATE TABLE criteria (
 );
 
 CREATE TABLE requirements (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_requirement INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(60) NOT NULL,
     field VARCHAR(30) NOT NULL,
     op VARCHAR(2) NOT NULL
@@ -94,24 +94,24 @@ CREATE TABLE requirements (
 );
 
 CREATE TABLE calculations (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL
-        REFERENCES users(id),
+    id_calculation INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_user INTEGER NOT NULL
+        REFERENCES users(id_user),
     created_at DATETIME NOT NULL
         DEFAULT (datetime('now', 'localtime')),
     title VARCHAR(120) NOT NULL,
     use_filter INTEGER NOT NULL DEFAULT 1,
     weights_json TEXT NOT NULL,
-    best_server_id INTEGER
-        REFERENCES servers(id) ON DELETE SET NULL
+    id_server INTEGER
+        REFERENCES servers(id_server) ON DELETE SET NULL
 );
 
 CREATE TABLE calc_items (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    calc_id INTEGER NOT NULL
-        REFERENCES calculations(id) ON DELETE CASCADE,
-    server_id INTEGER
-        REFERENCES servers(id) ON DELETE SET NULL,
+    id_calc_item INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_calculation INTEGER NOT NULL
+        REFERENCES calculations(id_calculation) ON DELETE CASCADE,
+    id_server INTEGER
+        REFERENCES servers(id_server) ON DELETE SET NULL,
     server_name VARCHAR(100) NOT NULL,
     score REAL,
     place INTEGER,

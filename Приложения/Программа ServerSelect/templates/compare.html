@@ -4,11 +4,11 @@
 <form method="post" class="card">
 <div class="cols2">
 <div><h2>Варианты для сравнения</h2>
-<div class="pick">{% for s in servers %}<label class="cb"><input type="checkbox" name="ids" value="{{ s.id }}" {% if s.id in ids %}checked{% endif %}> {{ s.name }} <span class="muted">({{ '%.0f'|format(s.price_trub) }} тыс. ₽)</span></label>{% endfor %}</div></div>
+<div class="pick">{% for s in servers %}<label class="cb"><input type="checkbox" name="ids" value="{{ s.id_server }}" {% if s.id_server in ids %}checked{% endif %}> {{ s.name }} <span class="muted">({{ '%.0f'|format(s.price_trub) }} тыс. ₽)</span></label>{% endfor %}</div></div>
 <div><h2>Веса критериев для этого расчёта</h2>
 <table class="grid compact"><tbody>
 {% for c in crit %}<tr><td>{{ c.code }}</td><td>{{ c.name }} ({{ '↑' if c.direction=='max' else '↓' }})</td>
-<td><input class="w6" name="w_{{ c.id }}" value="{{ c.weight }}"></td></tr>{% endfor %}
+<td><input class="w6" name="w_{{ c.id_criterion }}" value="{{ c.weight }}"></td></tr>{% endfor %}
 </tbody></table>
 <label class="cb"><input type="radio" name="use_filter" value="1" {% if use_filter %}checked{% endif %}> Исключать варианты, не прошедшие минимальные требования</label>
 <label class="cb"><input type="radio" name="use_filter" value="0" {% if not use_filter %}checked{% endif %}> Сравнивать все выбранные варианты</label>

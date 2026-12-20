@@ -70,6 +70,7 @@ def raid_redundant(count, raid):
 
 def derive(s):
     """Исходные и производные показатели сервера."""
+    # Сохраняем id_server исходной записи для связи с результатом расчёта.
     d = dict(s)
     k_ht = 1.25 if d["threads"] > d["cores"] else 1.0
     # (4) индекс производительности P = N × f × k
